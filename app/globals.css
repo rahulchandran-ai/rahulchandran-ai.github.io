@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #14171a;
+  --color-muted: #5f666d;
+  --color-line: #e8eaec;
+  --color-wash: #f4f6f5;
+  --color-accent: #0b6e4f;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Sections carry their own top padding, which clears the 4rem header. */
+    scroll-padding-top: 1rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 18%, white);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s, color 0.2s;
+  &:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Load sequence: CSS only, so it starts at first paint. */
+@keyframes word-in {
+  from { opacity: 0; filter: blur(8px); transform: translateY(0.35em); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes portrait-in {
+  from { opacity: 0; filter: blur(8px); transform: scale(0.96); }
+}
+.word-in { display: inline-block; animation: word-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.fade-in { animation: fade-in 0.8s ease-out backwards; }
+.rise-in { animation: rise-in 0.6s ease-out backwards; }
+.portrait-in { animation: portrait-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+/* Tech stack row: two identical lists, shifted by exactly one list. */
+@keyframes drift {
+  to { transform: translateX(-50%); }
+}
+.stack-view {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.stack-track { display: flex; width: max-content; animation: drift 70s linear infinite; }
+.stack-view:hover .stack-track,
+.stack:has(input:checked) .stack-track { animation-play-state: paused; }
+
+/* Project card: --mx/--my/--rx/--ry are set from the pointer position. */
+.card {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out, box-shadow 0.3s;
+}
+.card-glow {
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-accent) 10%, transparent),
+    transparent 70%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .word-in, .fade-in, .rise-in, .portrait-in, .stack-track { animation: none; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .card { transform: none; }
+  .stack-view { mask-image: none; }
+  .stack-track { width: auto; }
+  .stack-track ul { flex-wrap: wrap; }
+  .stack-track ul[aria-hidden], .stack-pause { display: none; }
+}
