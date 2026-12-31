@@ -5,8 +5,8 @@ export const profile = {
   role: "AI Engineer",
   headline: "I build AI agents that hold up in production.",
   bio: [
-    "I'm Rahul, an AI engineer based in Kerala, India. I work across the whole system: multi-agent orchestration, retrieval, evaluation, and the APIs and databases underneath.",
-    "I'm currently at Focaloid Technologies, where I build evaluations for the agents behind Orlian. Before that I researched deepfake detection as a Graduate Fellow at IIT Madras Research Park.",
+    "I'm Rahul, an AI engineer in Kerala, India, with 1.5+ years of experience building production LLM applications in Python. I work on multi-agent workflows, RAG pipelines and LLM evaluation, and ship them end to end as Dockerized FastAPI and PostgreSQL services.",
+    "I'm currently at Focaloid Technologies, and was previously a Graduate Fellow in deepfake detection at IIT Madras Research Park.",
   ],
   email: "rahulchandran.ai@gmail.com",
   github: "https://github.com/rahulis-live",
@@ -16,8 +16,9 @@ export const profile = {
 
 /** Names must match a key in components/tech-stack.tsx to get a logo; others show as text. */
 export const stack = [
-  "Python", "LangGraph", "LangChain", "OpenAI API", "Gemini API", "DeepEval",
-  "FastAPI", "Django", "PostgreSQL", "MySQL", "Qdrant", "FAISS", "PyTorch",
+  "Python", "LangGraph", "LangChain", "Deep Agents", "DeepEval", "OpenAI API",
+  "Gemini API", "Ollama", "Sentence Transformers",
+  "FastAPI", "Django", "Streamlit", "PostgreSQL", "MySQL", "Qdrant", "FAISS", "PyTorch",
   "OpenCV", "Pandas", "Docker", "Git", "n8n", "Zapier", "JavaScript",
   "TypeScript", "Astro", "GSAP",
 ];
@@ -41,29 +42,29 @@ export const experience: Entry[] = [
     logo: "/logos/focaloid.png",
     title: "Junior AI Engineer",
     meta: "Sep 2025 – Present",
-    summary: "Building production LLM agents, and the evaluations that keep them reliable.",
+    summary: "Building RAG platforms and multi-agent workflows, and the evaluations that keep them reliable.",
     points: [
+      {
+        lead: "Multi-tenant RAG platform",
+        text: "Built with Python, FastAPI, Qdrant and Sentence Transformers embeddings. It combines parallel semantic search, metadata filtering and recency-based re-ranking across 5 source types to ground LLM responses in cited sources.",
+      },
+      {
+        lead: "Multi-agent workflows",
+        text: "Engineered with LangGraph and Deep Agents, including a research assistant whose orchestrator delegates to 4 specialized subagents for intake, research, extraction and analysis, turning user requests into cited reports.",
+      },
+      {
+        lead: "LLM evaluation",
+        text: "Implemented with DeepEval and LLM-as-a-judge scoring to measure faithfulness, retrieval quality and tool correctness, with automated citation checks that flag unsupported claims.",
+      },
       {
         lead: "Stratum",
         href: "https://www.sequencr.ai/stratum",
-        text: "Delivered the media monitoring agent for Sequencr AI's communications intelligence platform, with multi-step planning and tool calling in LangGraph.",
+        text: "Delivered the media monitoring agent for Sequencr AI's communications intelligence platform.",
       },
       {
         lead: "Orlian",
         href: "https://orlian.ai/",
-        text: "Built DeepEval evaluations for each agent in Focaloid's AI software-delivery product.",
-      },
-      {
-        lead: "Shared agent components",
-        text: "Turned the agent work into a reusable orchestration and tool-calling layer, so new agents don't start from scratch.",
-      },
-      {
-        lead: "Agent APIs and retrieval",
-        text: "Exposed agents through FastAPI and PostgreSQL endpoints with structured output, and grounded their answers in company documents with RAG over Qdrant, so each one can be traced to a source.",
-      },
-      {
-        lead: "Evaluation coverage tool",
-        text: "Developing an internal tool that inventories a project's agents, flags those running without evaluations and generates an implementation guide.",
+        text: "Built evaluations for each agent in Focaloid's AI software-delivery product.",
       },
     ],
   },
@@ -76,16 +77,12 @@ export const experience: Entry[] = [
     summary: "Built client-facing web applications and the automations around them.",
     points: [
       {
-        lead: "Django applications",
-        text: "Delivered end-to-end features for client-facing apps, from database schema to finished feature.",
+        lead: "Client applications",
+        text: "Developed end-to-end features in Python and Django, covering database schema design, REST APIs and SQL query optimization.",
       },
       {
-        lead: "APIs and data layer",
-        text: "Built Django REST endpoints for client applications, with optimised SQL queries behind them.",
-      },
-      {
-        lead: "n8n automation",
-        text: "Automated recurring data handling, taking manual data entry out of routine client processes.",
+        lead: "Workflow automation",
+        text: "Automated recurring data-handling workflows with n8n, Zapier and LangChain, removing manual data entry from client processes.",
       },
     ],
   },

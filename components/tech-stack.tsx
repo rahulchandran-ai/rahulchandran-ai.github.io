@@ -1,13 +1,13 @@
 import { Pause, Play } from "lucide-react";
 import {
   siAstro, siDjango, siDocker, siFastapi, siGit, siGooglegemini, siGsap, siJavascript, siLangchain, siLanggraph,
-  siMysql, siN8n, siOpencv, siPandas, siPostgresql, siPython, siPytorch, siQdrant, siTypescript, siZapier,
+  siMysql, siN8n, siOllama, siOpencv, siPandas, siPostgresql, siPython, siPytorch, siQdrant, siStreamlit, siTypescript, siZapier,
 } from "simple-icons";
 import { stack } from "@/lib/content";
 
 const icons: Record<string, { path: string; hex: string }> = {
   Python: siPython, LangGraph: siLanggraph, LangChain: siLangchain, "Gemini API": siGooglegemini,
-  FastAPI: siFastapi, Django: siDjango, PostgreSQL: siPostgresql, MySQL: siMysql, Qdrant: siQdrant,
+  Ollama: siOllama, Streamlit: siStreamlit, FastAPI: siFastapi, Django: siDjango, PostgreSQL: siPostgresql, MySQL: siMysql, Qdrant: siQdrant,
   PyTorch: siPytorch, OpenCV: siOpencv, Pandas: siPandas, Docker: siDocker, Git: siGit, n8n: siN8n,
   Zapier: siZapier, JavaScript: siJavascript, TypeScript: siTypescript, Astro: siAstro, GSAP: siGsap,
 };

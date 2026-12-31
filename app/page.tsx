@@ -49,7 +49,7 @@ function Hero() {
             </span>
           ))}
         </h1>
-        <div className="fade-in mt-6 space-y-4 text-[1.0625rem] leading-relaxed text-muted" style={{ animationDelay: "0.55s" }}>
+        <div className="fade-in mt-6 space-y-4 leading-relaxed sm:text-[1.0625rem] text-muted" style={{ animationDelay: "0.55s" }}>
           {profile.bio.map((p) => (
             <p key={p}>{p}</p>
           ))}
